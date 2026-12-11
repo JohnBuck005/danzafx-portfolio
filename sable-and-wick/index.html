@@ -1,0 +1,695 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sable &amp; Wick — Slow light candles</title>
+<link rel="preload" as="image" href="assets/hero-hold.webp">
+<style>
+@font-face{font-family:"Inter";src:url(fonts/inter.woff2) format("woff2");font-weight:100 700;font-style:normal;font-display:block}
+@font-face{font-family:"Libre Caslon Text";src:url(fonts/libre-caslon-text-400.woff2) format("woff2");font-weight:400;font-display:block}
+@font-face{font-family:"Fraunces";src:url(fonts/fraunces-300.woff2) format("woff2");font-weight:300;font-display:block}
+
+:root{
+  --stage:#181616;--stage2:#2a2723;--amber:#e3a04a;--cream:#f3e7d5;--ink:#1a140c;--card:#221d18;--ph:#2a2320;
+  --u:min(calc(100vw / 1440),calc(100vh / 900));
+  --plate:url("assets/product-plate.jpg");
+  --poster:url("assets/hero-hold.webp");
+}
+@media (max-aspect-ratio:1/1){:root{--u:min(calc(100vw / 390),calc(100vh / 844))}}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--cream);color:var(--ink);font-family:"Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+body{overflow-x:clip}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+
+#stage{position:relative;--navc:#fff}
+.hero-shell{position:relative;height:100svh;overflow:hidden;background:var(--stage)}
+#stage.motion .hero-shell{background:var(--cream);--navc:rgb(26,20,12)}
+
+/* ---------- loader ---------- */
+.glow{position:absolute;left:50%;top:60%;width:calc(620*var(--u));height:calc(620*var(--u));transform:translate(-50%,-50%);border-radius:50%;
+  background:radial-gradient(closest-side,rgba(227,160,74,.55),rgba(227,160,74,.22) 45%,transparent 100%);filter:blur(calc(18*var(--u)));pointer-events:none}
+.caption{position:absolute;left:0;right:0;top:80.6%;text-align:center;font-weight:300;font-size:max(11px,calc(13*var(--u)));color:rgba(26,20,12,.55);letter-spacing:.01em}
+
+/* ---------- video ---------- */
+.vid{position:absolute;inset:0;background:var(--stage);
+  --ct:42vh;--cb:22vh;--cl:40.85vw;--cr:40.85vw;--cr0:4px;--sh:0;
+  clip-path:inset(var(--ct) var(--cr) var(--cb) var(--cl) round var(--cr0))}
+.vid .poster,.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.vid .poster{background:var(--poster) center/cover no-repeat}
+.vid video{visibility:hidden}
+.vid video.playing{visibility:visible}
+.vid::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:var(--sh);
+  background:linear-gradient(90deg,rgba(14,12,11,.35),transparent 30%,transparent 55%,rgba(14,12,11,.65))}
+
+/* ---------- nav ---------- */
+.nav{position:absolute;left:0;right:0;top:0;height:calc(72*var(--u));color:var(--navc);z-index:20}
+.logo{position:absolute;left:calc(32*var(--u));top:calc(24*var(--u));font-family:"Libre Caslon Text",serif;font-size:max(14px,calc(24*var(--u)));line-height:1;letter-spacing:.01em;white-space:nowrap}
+.links{position:absolute;left:50%;top:calc(28*var(--u));transform:translateX(-50%);display:flex;gap:calc(40*var(--u))}
+.links a{font-weight:500;font-size:max(11px,calc(13.5*var(--u)));letter-spacing:.02em;white-space:nowrap}
+.menu-btn{position:absolute;right:calc(30*var(--u));top:calc(27*var(--u));width:max(24px,calc(46*var(--u)));height:max(24px,calc(16*var(--u)));display:flex;flex-direction:column;justify-content:center;gap:calc(max(16px,calc(16*var(--u))) - 3px)}
+.menu-btn span{display:block;height:1.5px;background:currentColor;width:100%}
+.menu-btn{margin-top:calc(min(0px,(16*var(--u) - 24px) / 2))}
+.hair{position:absolute;left:calc(32*var(--u));right:calc(30*var(--u));top:calc(71*var(--u));height:1px;background:currentColor;opacity:.55}
+
+/* ---------- hero side UI ---------- */
+.fg{will-change:translate,opacity}
+.note{position:absolute;left:2.2%;top:12.9%;color:#fff;z-index:11}
+.note .l1{display:flex;align-items:center;font-weight:500;font-size:max(11px,calc(13.5*var(--u)))}
+
+.note .l2{margin-top:calc(10*var(--u));font-size:max(11px,calc(13*var(--u)));line-height:1.45;opacity:.8}
+
+.award{position:absolute;left:2.3%;top:28.6%;width:22%;height:24.6%;border:1px solid rgba(227,160,74,.75);border-radius:calc(16*var(--u));text-align:center;padding-top:calc(20*var(--u));color:#fff;z-index:11;display:flex;flex-direction:column;align-items:center}
+.award .row{display:flex;align-items:center;justify-content:center;gap:calc(8*var(--u))}
+.laurel{width:calc(46*var(--u));height:calc(62*var(--u));display:block}
+.laurel.m{transform:scaleX(-1)}
+.award .since{font-family:"Libre Caslon Text",serif;font-weight:400;font-size:calc(24*var(--u));line-height:1.05;margin:0;opacity:1;color:var(--amber);white-space:nowrap}
+.award h3{font-weight:300;font-size:calc(22*var(--u));margin-top:calc(14*var(--u));line-height:1.15}
+.award p{font-size:max(11px,calc(12.5*var(--u)));line-height:1.45;opacity:.8;margin-top:calc(8*var(--u))}
+.award .arw{width:calc(36*var(--u));margin-top:calc(12*var(--u));display:block}
+
+.photo{position:absolute;left:2.3%;top:55.6%;width:22%;height:31.8%;border-radius:calc(14*var(--u));overflow:hidden;background:var(--ph);z-index:11;--k:1}
+.shot{position:absolute;inset:0;container-type:size;overflow:hidden;visibility:hidden}
+.shot.on{visibility:visible}
+.plate{position:absolute;inset:0;background:var(--plate) 72% 60%/250% auto no-repeat;transform:scale(var(--k))}
+
+/* Approved crops in the original montage slots */
+.cell{overflow:hidden}
+.ph{position:absolute;inset:0;transform:scale(var(--k,1));background:var(--crop) center/cover no-repeat}
+.ph.tl,.ph.tr{--crop:url("assets/calm-candle.webp")}
+.ph.bl,.ph.br{--crop:url("assets/calm-label-detail.webp");background-position:center 57%}
+.hero-meta{position:absolute;top:calc(74*var(--u));left:calc(32*var(--u));right:calc(30*var(--u));
+  display:flex;flex-wrap:wrap;justify-content:flex-start;z-index:21;pointer-events:none}
+.hero-meta span{background:var(--stage);color:var(--cream);padding:3px 6px;font-size:max(11px,calc(12*var(--u)));line-height:1.25}
+.hero-meta .featured-scent{font-weight:600}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+
+/* ---------- title block ---------- */
+.tb{position:absolute;left:69.1%;top:35.2%;width:calc(390*var(--u));color:var(--navc);z-index:12}
+.tb h1{font-weight:100;font-size:calc(112*var(--u));line-height:.82;letter-spacing:-.005em}
+.tb p{margin-top:calc(28*var(--u));width:calc(390*var(--u));font-weight:400;font-size:max(11px,calc(16.5*var(--u)));line-height:1.6}
+.tb-slot{visibility:hidden;pointer-events:none;z-index:0}
+.tb-slot.load{left:50%;top:10.6%;transform:translateX(-50%)}
+
+.hdisc{position:absolute;left:69.1%;top:62.4%;display:flex;align-items:center;gap:calc(16*var(--u));font-weight:500;font-size:max(11px,calc(15*var(--u)));letter-spacing:.32em;color:#fff;z-index:12;min-height:44px}
+.hdisc svg{width:calc(34*var(--u));display:block}
+
+.explore{position:absolute;left:50%;top:94.3%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;font-weight:500;font-size:max(11px,calc(13*var(--u)));letter-spacing:.24em;color:var(--navc);z-index:12;white-space:nowrap}
+.explore i{display:block;width:1px;height:calc(40*var(--u));background:currentColor;opacity:.7;margin-top:calc(10*var(--u))}
+
+/* ---------- panel ---------- */
+.panel{position:relative;min-height:max(580px,91vh);padding:calc(24*var(--u));background:var(--cream);border-radius:calc(28*var(--u)) calc(28*var(--u)) 0 0;margin-top:-2vh;z-index:1}
+.ritual-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,44%);gap:0 16px;align-items:start;padding-bottom:calc(16*var(--u))}
+.ptitle{font-size:calc(104*var(--u));line-height:.92;color:var(--ink);letter-spacing:-.005em}
+.ptitle .a{font-weight:100}.ptitle .b{font-weight:600}
+.pcopy{max-width:42ch;font-size:max(14px,calc(15*var(--u)));line-height:1.5;color:var(--ink)}
+.pdisc{display:inline-flex;align-items:center;gap:calc(16*var(--u));font-weight:600;font-size:max(14px,calc(15*var(--u)));color:var(--ink);min-height:34px}
+.pdisc svg{width:calc(34*var(--u));display:block}
+.pdisc:hover,.card .more:hover{color:#8c501d}.card .more:hover{color:var(--amber)}
+.ritual-tiles{min-height:max(460px,calc(91vh - 158*var(--u)));display:grid;grid-template-columns:minmax(0,56fr) minmax(0,44fr);grid-template-rows:minmax(0,42fr) minmax(0,58fr);gap:calc(16*var(--u))}
+.tile{position:relative;border-radius:calc(14*var(--u));background:var(--ph);overflow:hidden}
+.tile.l{grid-row:span 2}
+.tile.l .ph{background-position:center 40%}
+.tile.r .ph{background-position:center 50%}
+@media (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:view()){
+    .motion .tile.l{animation:ritual-left linear;animation-timeline:view();animation-range:entry 0% entry 100%}
+    .motion .tile.r{animation:ritual-right linear;animation-timeline:view();animation-range:entry 0% entry 100%}
+    @keyframes ritual-left{0%,100%{transform:none}40%{transform:translate(2%,1%) rotate(-2.5deg) scale(.92)}}
+    @keyframes ritual-right{0%,100%{transform:none}46%{transform:translate(-2%,1%) rotate(3deg) scale(.9)}}
+  }
+}
+.card{position:relative;background:var(--card);color:var(--cream);border-radius:calc(14*var(--u));padding:calc(30*var(--u));display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+.card h3{font-family:"Fraunces",serif;font-weight:300;font-size:calc(33*var(--u));line-height:1.12}
+.card p{margin-top:calc(14*var(--u));font-size:max(14px,calc(15*var(--u)));line-height:1.55;max-width:36ch}
+.card .more{margin-top:calc(14*var(--u));font-size:max(13px,calc(14*var(--u)));min-height:30px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:.24em}
+
+/* ---------- menu overlay ---------- */
+.menu{position:fixed;inset:0;z-index:100;background:var(--stage);color:var(--cream);display:flex;flex-direction:column;justify-content:center;padding:0 calc(32*var(--u));opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s linear .35s}
+.menu.open{opacity:1;visibility:visible;transition:opacity .35s ease}
+.menu .close{position:absolute;right:calc(30*var(--u));top:calc(20*var(--u));min-width:24px;min-height:24px;font-size:max(11px,calc(13*var(--u)));letter-spacing:.24em;font-weight:500}
+.menu .mlogo{position:absolute;left:calc(32*var(--u));top:calc(24*var(--u));font-family:"Libre Caslon Text",serif;font-size:max(14px,calc(24*var(--u)))}
+.menu nav{display:flex;flex-direction:column;gap:calc(10*var(--u))}
+.menu nav a{font-weight:100;font-size:max(40px,calc(84*var(--u)));line-height:1}
+
+@media (min-aspect-ratio:1001/1000){
+  .vid .poster,.vid video{left:calc(-22vw * var(--sh));width:calc(100% + 15vw * var(--sh))}
+  .motion .vid .poster,.motion .vid video{translate:calc(-16.7vw * (1 - var(--sh))) 0}
+  .vid::after{background:linear-gradient(90deg,rgba(14,12,11,.3),transparent 36%,transparent 60%,var(--stage) 93%)}
+  .tb,.hdisc{left:71.1%}
+}
+.vid[aria-hidden] video{pointer-events:none}
+
+/* pre-intro: hide side UI */
+.pre .note,.pre .award,.pre .photo,.pre .hdisc{opacity:0}
+.pre .hdisc:not(:focus){visibility:hidden}
+.hdisc:focus-visible{visibility:visible!important;opacity:1!important}
+
+/* ---------- portrait tier ---------- */
+@media (max-aspect-ratio:1/1){
+  .nav{height:calc(60*var(--u))}
+  .links{display:none}
+  .logo{left:calc(20*var(--u));top:calc(22*var(--u));font-size:max(14px,calc(19*var(--u)))}
+  .menu-btn{right:calc(20*var(--u));top:calc(20*var(--u));width:max(24px,calc(30*var(--u)))}
+  .hair{left:calc(20*var(--u));right:calc(20*var(--u));top:calc(58*var(--u))}
+
+  .tb,.tb-slot.load{left:50%;top:max(14.7%,116px);transform:translateX(-50%);text-align:center;width:calc(320*var(--u))}
+  .tb h1{font-size:calc(76*var(--u))}
+  .tb p{width:calc(320*var(--u));font-size:max(12px,calc(13.5*var(--u)));margin:calc(16*var(--u)) auto 0}
+  .hdisc{left:50%;top:33%;transform:translateX(-50%)}
+
+  .vid{--ct:44vh;--cb:24vh;--cl:25vw;--cr:25vw}
+  .vid .poster,.vid video{inset:auto;left:calc(50% - min(43.3vw,25vh));top:53.5%;width:min(260vw,150vh);height:auto;aspect-ratio:16/9;transform:translate(-50%,-50%);
+    -webkit-mask-image:linear-gradient(to bottom,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 14%,#000 86%,transparent)}
+
+  .note{display:none}
+  .award{left:4.6%;top:auto;bottom:10.4%;width:44%;height:auto;padding:calc(14*var(--u)) calc(10*var(--u)) calc(12*var(--u))}
+  .laurel{width:calc(26*var(--u));height:calc(36*var(--u))}
+  .award .since{font-size:max(13px,calc(15*var(--u)))}
+  .award h3{font-size:calc(16*var(--u));margin-top:calc(8*var(--u))}
+  .award p{font-size:11px;margin-top:calc(6*var(--u))}
+  .award .arw{margin-top:calc(8*var(--u));width:calc(28*var(--u))}
+  .photo{left:auto;right:4.6%;top:auto;bottom:10.4%;width:44%;height:calc(168*var(--u))}
+
+  .explore{top:93.2%}
+  .explore i{height:calc(24*var(--u))}
+  .caption{top:77%}
+  .glow{width:calc(420*var(--u));height:calc(420*var(--u))}
+
+  .panel{padding:calc(18*var(--u)) calc(16*var(--u)) calc(16*var(--u))}
+  .ritual-intro{grid-template-columns:minmax(0,1fr);gap:8px;padding-bottom:calc(16*var(--u))}
+  .ptitle{font-size:calc(56*var(--u))}
+  .pcopy{max-width:34ch}
+  .ritual-tiles{min-height:0;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(250px,40vh) minmax(155px,22vh);gap:calc(12*var(--u))}
+  .tile.l{grid-row:1;grid-column:1/-1}
+  .card{padding:calc(14*var(--u))}
+  .card h3{font-size:max(18px,calc(22*var(--u)))}
+  .card p{display:none}
+  .card .more{margin-top:calc(12*var(--u))}
+}
+
+/* Static poster and navigation are available without scripts. */
+html:not(.has-menu) .menu-btn{display:none}
+#stage:not(.motion) .vid{clip-path:none;--sh:1}
+#stage:not(.motion) :is(.glow,.caption){display:none}
+html.menu-open{overflow:hidden}
+@media (max-aspect-ratio:1/1){
+  .hero-meta{left:calc(20*var(--u));right:calc(20*var(--u));top:calc(61*var(--u))}
+  html:not(.has-menu) .links{display:flex;left:auto;right:calc(20*var(--u));transform:none;gap:8px}
+  html:not(.has-menu) .links a{font-size:10px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+
+/* The last chapters use the opening's cream, ink, amber and existing faces. */
+.ending,.site-footer{position:relative}
+.store-frame{width:min(calc(100% - 48px),1280px);margin-inline:auto}
+.panel,.ending section{scroll-margin-top:24px}
+.ending :is(h2,h3),.footer-mark{font-family:"Libre Caslon Text",serif;font-weight:400;letter-spacing:-.04em}
+.ending h2{font-size:clamp(36px,5.4vw,78px);line-height:1.05;text-wrap:balance}
+.ending h3{font-size:clamp(22px,2.4vw,34px);line-height:1.12}
+.ending p,.ending dd,.site-footer p{line-height:1.55}
+.ending .detail,.site-footer .detail{font-size:14px;line-height:1.5}
+.craft{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;gap:clamp(36px,7vw,100px);padding-block:clamp(76px,9vw,132px)}
+.craft-copy p{max-width:44ch;margin-top:20px}
+.store-image{position:relative;overflow:hidden;background:var(--stage2)}
+.store-image img{display:block;width:100%;height:100%;object-fit:cover}
+.craft-image{aspect-ratio:5/4}
+.craft-image img{object-position:66% center}
+.scent-field{background:var(--stage);color:var(--cream);padding-block:clamp(74px,9vw,132px)}
+.scent-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:38px}
+.scent-head p{max-width:33ch}
+.scent-shelf{list-style:none;display:grid;grid-template-columns:minmax(0,1.14fr) minmax(0,1fr);gap:30px clamp(26px,5vw,72px)}
+.scent-lead{grid-row:span 2;display:grid;align-content:start;gap:16px}
+.scent-single{display:grid;align-items:center;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(18px,2.7vw,40px)}
+.scent-lead .store-image{aspect-ratio:1.5}
+.scent-lead img{object-position:center 20%}
+.scent-single .store-image{aspect-ratio:1.1}
+.scent-single h3{text-wrap:balance}
+.scent-single:last-child img{object-position:80% center}
+.scent-shelf p{margin-top:7px}
+.scent-family{color:var(--amber)}
+.care{padding-block:clamp(70px,8vw,112px)}
+.care h2{margin-bottom:28px}
+.care-bottom{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 80px;align-items:start}
+.care-note{max-width:48ch}
+.care-note h3{margin-bottom:10px}
+.wick-notes{background:var(--stage2);color:var(--cream);padding-block:clamp(66px,8vw,112px)}
+.notes-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.64fr);gap:20px 68px;align-items:end}
+.notes-copy p{margin-top:14px;max-width:40ch}
+.ending-link{display:inline-flex;align-items:center;justify-self:start;min-height:44px;gap:12px;font-weight:600}
+.ending-link span:first-child{text-decoration:underline;text-underline-offset:.28em}
+.ending-link:hover,.site-footer a:hover{color:var(--amber)}
+.site-footer{background:var(--stage);color:var(--cream);padding-block:clamp(54px,6vw,84px) 24px}
+.footer-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px 72px;align-items:end}
+.footer-mark{display:inline-block;font-size:clamp(34px,6.4vw,88px);line-height:1;white-space:nowrap}
+.footer-nav{display:flex;flex-wrap:wrap;gap:0 24px;justify-content:flex-end}
+.footer-nav a{display:inline-flex;align-items:center;min-height:44px}
+.site-footer .footer-credits{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin-top:clamp(34px,6vw,70px)}
+@media (max-width:760px){
+  .store-frame{width:calc(100% - 40px)}
+  .craft,.scent-shelf,.care-bottom,.notes-layout,.footer-layout{grid-template-columns:minmax(0,1fr)}
+  .craft{gap:28px}
+  .craft-image{aspect-ratio:6/5}
+  .scent-head{display:block;margin-bottom:26px}
+  .scent-head p{margin-top:10px}
+  .scent-lead{grid-row:auto}
+  .scent-single{grid-template-columns:minmax(0,.84fr) minmax(0,1fr);gap:18px}
+  .footer-nav{justify-content:flex-start}
+  .site-footer .footer-credits{display:grid}
+}
+</style>
+<style>
+.cart-meter{position:absolute;right:calc(40px + 68*var(--u));top:calc(20*var(--u));min-height:32px;display:flex;align-items:center;gap:6px;font-size:14px;line-height:1;font-variant-numeric:tabular-nums}
+.cart-meter svg{width:20px;height:20px}
+.scent-field .purchase-meta{margin:.85rem 0 .6rem;display:flex;align-items:baseline;gap:.6rem;font-size:16px;font-variant-numeric:tabular-nums}
+.purchase-meta small{font-size:14px;opacity:.8}
+.cart-add{min-height:44px;min-width:128px;padding:0 16px;background:#d9b489;color:#17120f;font:500 14px Inter,sans-serif;cursor:pointer;transition:background-color .15s ease}
+.cart-add:hover{background:#eed0ac}.cart-add:focus-visible{outline:2px solid #f9e8d5;outline-offset:4px}
+.cart-add:disabled{cursor:default}.cart-add[data-added]{background:#eed0ac}
+.hero-actions{display:flex;align-items:center;flex-wrap:wrap;gap:6px 16px;margin-top:clamp(12px,2.2vw,26px)}
+.hero-shop{display:inline-flex;align-items:center;min-height:44px;padding:0 15px;background:#d9b489;color:#17120f;font-size:14px;font-weight:600;white-space:nowrap}
+.hero-shop:hover{background:#eed0ac}
+.hero-actions .hdisc{position:static;transform:none;letter-spacing:.1em;font-size:12px;gap:8px}
+.hero-actions .hdisc svg{width:19px}
+@media (min-aspect-ratio:1001/1000){
+ .vid{--ct:10vh;--cb:6vh;--cl:6vw;--cr:6vw}
+ .vid .poster,.vid video{left:-22vw;width:115%}
+ .motion .vid .poster,.motion .vid video{translate:none}
+ #stage.motion .hero-shell{background:var(--stage);--navc:#fff}
+ .vid::after{opacity:1}
+ .caption{display:none}
+}
+@media (max-aspect-ratio:1/1){.hero-actions{justify-content:center;margin-top:12px}}
+.cart-announcement{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:700px){.cart-meter{right:calc(45px + 21*var(--u));top:calc(14*var(--u));min-height:24px}}
+@media(prefers-reduced-motion:reduce){.cart-add{transition:none}}
+</style>
+</head>
+<body>
+<main id="main-content">
+<div class="opening">
+<div id="stage">
+  <div class="hero-shell" id="top" tabindex="-1">
+  <div class="glow" aria-hidden="true"></div>
+  <div class="caption">Light, made slowly.</div>
+
+  <div class="vid" aria-hidden="true">
+    <div class="poster"></div>
+    <video muted playsinline preload="none"></video>
+    <template id="hero-sources">
+      <source src="assets/hero.webm" type="video/webm">
+      <source src="assets/hero.mp4" type="video/mp4">
+    </template>
+  </div>
+
+  <header class="nav">
+    <a class="logo" href="#top">SABLE &amp; WICK</a>
+    <nav class="links" aria-label="Primary">
+      <a href="#about">OUR STORY</a><a href="#products">PRODUCTS</a><a href="#care">CARE GUIDE</a>
+    </nav>
+    <div class="cart-meter" role="img" aria-label="Demo cart: 0 items"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true"><path d="M4.5 8.5h15l1 12h-17l1-12Z"/><path d="M8.5 9V6a3.5 3.5 0 0 1 7 0v3"/></svg><span aria-hidden="true" data-cart-count>0</span></div>
+    <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="site-menu"><span></span><span></span></button>
+    <div class="hair"></div>
+
+  </header>
+
+  <div class="note fg">
+    <div class="l1">Scent for the quieter hours</div>
+    <div class="l2">A flame on the table.<br>The evening to yourself.</div>
+  </div>
+
+  <div class="award fg">
+    <div class="row">
+      <svg class="laurel" viewBox="0 0 46 62" fill="none" stroke="#f3e7d5" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M33 59 C19 50 12 33 20 4"/>
+        <path d="M28.5 53 q-10 1 -14 -6 q9 -1 14 6Z"/><path d="M28.5 53 q3 -9 10 -11 q-1 8 -10 11Z"/>
+        <path d="M22.5 43.5 q-10 -1 -13 -8.5 q9 1 13 8.5Z"/><path d="M22.5 43.5 q4 -8 11 -9 q-2 8 -11 9Z"/>
+        <path d="M18.5 33 q-9 -3 -10 -11 q8 3 10 11Z"/><path d="M18.5 33 q5 -7 12 -7 q-3 7 -12 7Z"/>
+        <path d="M17.6 22.5 q-8 -4 -8 -12 q7 4 8 12Z"/><path d="M17.6 22.5 q5 -6 11 -6 q-3 7 -11 6Z"/>
+        <path d="M18.6 12 q-6 -5 -5 -11 q6 4 5 11Z"/><path d="M18.6 12 q5 -5 10 -4 q-4 6 -10 4Z"/>
+      </svg>
+      <p class="since">Since 2026</p>
+      <svg class="laurel m" viewBox="0 0 46 62" fill="none" stroke="#f3e7d5" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M33 59 C19 50 12 33 20 4"/>
+        <path d="M28.5 53 q-10 1 -14 -6 q9 -1 14 6Z"/><path d="M28.5 53 q3 -9 10 -11 q-1 8 -10 11Z"/>
+        <path d="M22.5 43.5 q-10 -1 -13 -8.5 q9 1 13 8.5Z"/><path d="M22.5 43.5 q4 -8 11 -9 q-2 8 -11 9Z"/>
+        <path d="M18.5 33 q-9 -3 -10 -11 q8 3 10 11Z"/><path d="M18.5 33 q5 -7 12 -7 q-3 7 -12 7Z"/>
+        <path d="M17.6 22.5 q-8 -4 -8 -12 q7 4 8 12Z"/><path d="M17.6 22.5 q5 -6 11 -6 q-3 7 -11 6Z"/>
+        <path d="M18.6 12 q-6 -5 -5 -11 q6 4 5 11Z"/><path d="M18.6 12 q5 -5 10 -4 q-4 6 -10 4Z"/>
+      </svg>
+    </div>
+    <h3>The art of slow light</h3>
+    <p>The hour between daylight<br>and lamplight.</p>
+    <svg class="arw" viewBox="0 0 36 10" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M0 5h35M30 1l5 4-5 4"/></svg>
+  </div>
+
+  <div class="photo fg" aria-hidden="true">
+
+    <div class="shot on"><div class="ph tl"></div></div>
+    <div class="shot"><div class="ph bl"></div></div>
+    <div class="shot"><div class="plate"></div></div>
+  </div>
+
+  <div class="tb tb-slot hero" aria-hidden="true"></div>
+  <div class="tb tb-slot load" aria-hidden="true"></div>
+  <div class="tb fg" id="title">
+    <h1>SABLE</h1>
+    <p>Sable &amp; Wick makes room for the quieter hours, with candlelight and scents that linger after dusk.</p>
+    <div class="hero-actions">
+      <a class="hero-shop" href="#products">Shop the collection</a>
+      <a class="hdisc" href="#ritual">DISCOVER <svg viewBox="0 0 34 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h33M28 1l5 4-5 4"/></svg></a>
+    </div>
+  </div>
+
+  <div class="explore fg" aria-hidden="true"><i></i></div>
+
+  </div>
+
+  <section class="panel" id="ritual" tabindex="-1" aria-labelledby="ritual-title">
+    <div class="ritual-intro">
+      <h2 class="ptitle" id="ritual-title"><span class="a">OUR </span><span class="b">RITUAL</span></h2>
+      <div>
+        <p class="pcopy">Small moments. A deeper pace. Strike a match, put the kettle on, and let the room go quiet.</p>
+        <a class="pdisc" href="#products">Explore the scents <svg viewBox="0 0 34 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h33M28 1l5 4-5 4"/></svg></a>
+      </div>
+    </div>
+    <div class="ritual-tiles">
+      <div class="tile l" aria-hidden="true"><div class="ph tr"></div></div>
+      <div class="card">
+        <h3>Let the evening settle</h3>
+        <p>Keep a matchbook near the candle so the ritual starts as simply as it ends.</p>
+        <a class="more" href="#notes">Read the Wick Notes →</a>
+      </div>
+      <div class="tile r" aria-hidden="true"><div class="ph br"></div></div>
+    </div>
+  </section>
+</div>
+</div>
+
+<div class="ending">
+  <section class="craft store-frame" id="about" tabindex="-1" aria-labelledby="craft-title">
+    <div class="craft-copy">
+      <h2 id="craft-title">Poured slowly</h2>
+      <p>At dusk the house sounds different. A match striking, a glass set down, the first crackle of a wick: small details mark the passage from day into evening.</p>
+      <p>Cedar &amp; Smoke takes its cue from that hour: dry cedar, a cup of black tea and the faint smokiness of a fire gone low.</p>
+    </div>
+    <figure class="store-image craft-image">
+      <img src="assets/product-plate.jpg" alt="Lit candle in dark glass against a charcoal backdrop" width="1280" height="720" decoding="async">
+
+    </figure>
+  </section>
+
+  <section class="scent-field" id="products" tabindex="-1" aria-labelledby="scent-title">
+    <div class="store-frame">
+      <div class="scent-head">
+        <h2 id="scent-title">The scent collection</h2>
+        <p>Dry woods, green leaves and warm spice. Three ways to set the tone for the evening.</p>
+        <span class="cart-announcement" role="status" id="cart-announcement"></span>
+      </div>
+      <ul class="scent-shelf">
+        <li class="scent-lead">
+          <figure class="store-image">
+            <img src="assets/calm-candle.webp" alt="Front view of the shared Sable &amp; Wick candle vessel, lit" width="620" height="520" decoding="async">
+
+          </figure>
+          <div><h3>Cedar &amp; Smoke</h3><p class="scent-family detail">Woods</p><p>Dry cedar, black tea and a trace of woodsmoke.</p><p class="purchase-meta">R450 <small>220 g</small></p><button class="cart-add" type="button" disabled data-scent="Cedar &amp; Smoke" aria-label="Add to cart: Cedar &amp; Smoke">Add to cart</button></div>
+        </li>
+        <li class="scent-single">
+          <figure class="store-image">
+            <img src="assets/calm-label-detail.webp" alt="Close crop of the label on the shared Sable &amp; Wick candle vessel" width="372" height="302" decoding="async">
+
+          </figure>
+          <div><h3>Fig &amp; Linen</h3><p class="scent-family detail">Green</p><p>Fig leaf, bergamot and a clean linen accord.</p><p class="purchase-meta">R450 <small>220 g</small></p><button class="cart-add" type="button" disabled data-scent="Fig &amp; Linen" aria-label="Add to cart: Fig &amp; Linen">Add to cart</button></div>
+        </li>
+        <li class="scent-single">
+          <figure class="store-image">
+            <img src="assets/hero-hold.webp" alt="Lit candle from the same Sable &amp; Wick imagery, on a dark surface" width="1280" height="720" decoding="async">
+
+          </figure>
+          <div><h3>Amber &amp; Clove</h3><p class="scent-family detail">Spice</p><p>Amber resin, orange peel and a little clove.</p><p class="purchase-meta">R480 <small>220 g</small></p><button class="cart-add" type="button" disabled data-scent="Amber &amp; Clove" aria-label="Add to cart: Amber &amp; Clove">Add to cart</button></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="care store-frame" id="care" tabindex="-1" aria-labelledby="care-title">
+    <h2 id="care-title">Candle care</h2>
+    <div class="care-bottom">
+      <div class="care-note"><h3>Before you light</h3><p>Follow the candle’s label. Keep the vessel on a stable, heat-resistant surface, away from drafts and anything flammable, and never leave a lit candle unattended.</p></div>
+      <div class="care-note"><h3>When you’re done</h3><p>Put the flame out fully before leaving the room. Let the vessel cool before moving it or relighting the candle.</p></div>
+    </div>
+  </section>
+
+  <section class="wick-notes" id="notes" tabindex="-1" aria-labelledby="notes-title">
+    <div class="store-frame notes-layout">
+      <div class="notes-copy">
+        <h2 id="notes-title">The Wick Notes</h2>
+        <p>A matchbook on the table, a candle saved for the end of dinner. The evening finds its own rhythm.</p>
+      </div>
+      <a class="ending-link" href="#care"><span>Read the care guide</span><span aria-hidden="true">↑</span></a>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer class="site-footer">
+  <div class="store-frame">
+    <div class="footer-layout">
+      <a class="footer-mark" href="#top" aria-label="Sable and Wick, back to top">Sable &amp; Wick</a>
+      <nav class="footer-nav" aria-label="Footer"><a href="#products">Scents</a><a href="#about">About</a><a href="#care">Care guide</a></nav>
+    </div>
+    <div class="footer-credits"><p class="detail">Demo store designed by Danzafx</p></div>
+  </div>
+</footer>
+
+<div class="menu" id="site-menu" inert role="dialog" aria-modal="true" aria-label="Menu">
+  <span class="mlogo">SABLE &amp; WICK</span>
+  <button class="close">CLOSE</button>
+  <nav aria-label="Menu links"><a href="#about">Our story</a><a href="#products">Products</a><a href="#care">Care guide</a></nav>
+</div>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const stage = $('#stage'), vid = $('.vid'), video = $('video'), glow = $('.glow'), cap = $('.caption');
+  const title = $('#title'), slotHero = $('.tb-slot.hero'), slotLoad = $('.tb-slot.load');
+  const note = $('.note'), award = $('.award'), photo = $('.photo'), explore = $('.explore');
+  const shots = [...photo.querySelectorAll('.shot')];
+  const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
+  const menu = $('.menu'), menuBtn = $('.menu-btn'), closeBtn = $('.close', menu);
+  const mainContent = $('#main-content'), footer = $('.site-footer'), hero = $('.hero-shell');
+  document.documentElement.classList.add('has-menu');
+
+  let menuOpen = false;
+  function setMenu(open, returnFocus = true) {
+    menuOpen = open;
+    menu.classList.toggle('open', open);
+    menu.inert = !open;
+    mainContent.inert = footer.inert = open;
+    document.documentElement.classList.toggle('menu-open', open);
+    menuBtn.setAttribute('aria-expanded', open);
+    if (open) closeBtn.focus();
+    else if (returnFocus) menuBtn.focus({ preventScroll: true });
+  }
+  menuBtn.addEventListener('click', () => setMenu(true));
+  closeBtn.addEventListener('click', () => setMenu(false));
+  menu.addEventListener('keydown', e => {
+    if (e.key === 'Escape') setMenu(false);
+    if (e.key !== 'Tab') return;
+    const last = menu.querySelector('nav a:last-child');
+    if (e.shiftKey && document.activeElement === closeBtn) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); closeBtn.focus(); }
+  });
+
+  function goTo(target) {
+    if (target.id === 'top') window.scrollTo(0, 0);
+    else target.scrollIntoView({ block: 'start' });
+    (target.id === 'top' ? $('.logo') : target).focus({ preventScroll: true });
+  }
+
+  document.addEventListener('click', e => {
+    const link = e.target.closest('a[href^="#"]');
+    if (!link || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const target = document.getElementById(link.hash.slice(1));
+    if (!target) return;
+    if (menuOpen) setMenu(false, false);
+    e.preventDefault();
+    history.replaceState(null, '', link.hash);
+    goTo(target);
+  });
+
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const eOC = t => 1 - Math.pow(1 - t, 3);
+  const eIOC = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  function bez(x1, y1, x2, y2) {
+    const cx = 3 * x1, bx = 3 * (x2 - x1) - cx, ax = 1 - cx - bx;
+    const cy = 3 * y1, by = 3 * (y2 - y1) - cy, ay = 1 - cy - by;
+    const X = t => ((ax * t + bx) * t + cx) * t, Y = t => ((ay * t + by) * t + cy) * t;
+    return x => {
+      if (x <= 0) return 0; if (x >= 1) return 1;
+      let lo = 0, hi = 1, t = x;
+      for (let i = 0; i < 28; i++) { t = (lo + hi) / 2; if (X(t) < x) lo = t; else hi = t; }
+      return Y(t);
+    };
+  }
+  const growEase = bez(.88, .08, .48, .84);
+
+  let W, H, portrait, tile, tOff = { x: 0, y: 0 }, off = new Map();
+  const fgEls = [note, award, photo, explore, title];
+  function measure() {
+    W = innerWidth; H = hero.offsetHeight;
+    portrait = matchMedia('(max-aspect-ratio: 1/1)').matches;
+    if (!stage.classList.contains('motion')) return;
+    tile = portrait ? {t:.44*H,b:.24*H,l:.25*W,r:.25*W} : {t:.10*H,b:.06*H,l:.06*W,r:.06*W};
+    const a = slotLoad.getBoundingClientRect(), b = slotHero.getBoundingClientRect();
+    tOff = portrait ? {x:a.left-b.left,y:a.top-b.top} : {x:0,y:0};
+    for (const el of fgEls) off.set(el, { top: el.offsetTop, h: el.offsetHeight, left: el.offsetLeft, w: el.offsetWidth });
+  }
+
+  let t0 = null, introTimeout, frameId, motionEvents;
+  function start() {
+    if (!stage.classList.contains('motion') || t0 !== null) return;
+    clearTimeout(introTimeout);
+    t0 = performance.now();
+    stage.classList.remove('pre');
+    if (video.readyState >= 3) video.play().catch(showPoster);
+  }
+  function showPoster() {
+    video.classList.remove('playing');
+  }
+  function enableMotion(initial) {
+    stage.classList.add('motion', 'pre');
+    measure();
+    const target = document.getElementById(location.hash.slice(1));
+    if (initial && target) goTo(target);
+
+    motionEvents = new AbortController();
+    const { signal } = motionEvents;
+    video.addEventListener('playing', () => video.classList.add('playing'), { signal });
+    video.addEventListener('ended', showPoster, { signal });
+    video.addEventListener('error', () => { showPoster(); start(); }, { signal });
+    video.addEventListener('canplay', start, { once: true, signal });
+    video.preload = 'auto';
+    video.append($('#hero-sources').content.cloneNode(true));
+    video.load();
+    introTimeout = setTimeout(start, 2500);
+    frameId = requestAnimationFrame(frame);
+  }
+  function disableMotion() {
+    if (!stage.classList.contains('motion')) return;
+    cancelAnimationFrame(frameId);
+    clearTimeout(introTimeout);
+    motionEvents.abort();
+    video.pause();
+    showPoster();
+    video.replaceChildren();
+    video.preload = 'none';
+    video.load();
+    t0 = null;
+    stage.classList.remove('motion', 'pre');
+    for (const el of [hero, vid, glow, cap, ...fgEls]) el.removeAttribute('style');
+    shots[shotIdx].classList.remove('on');
+    shots[0].classList.add('on');
+    shotIdx = 0;
+  }
+
+  // The film's expansion and foreground drift are independent of chapter layout.
+  let shotIdx = 0;
+  function fg(el, x, y, io, s) {
+    const m = off.get(el);
+    // fade window is 0.32H, shortened for elements that rest near the top so they start fully visible
+    const c = m.top + m.h / 2;
+    const o = clamp((c - s - .1 * H) / Math.max(1, Math.min(.32 * H, c - .1 * H)));
+    el.style.translate = `${x}px ${y - s}px`;
+    el.style.opacity = io * o;
+    el.style.filter = o < 1 ? `blur(${(1 - o) * 9}px)` : 'none';
+  }
+  function frame(now) {
+    const t = t0 === null ? 0 : (now - t0) / 1000;
+    const s = clamp(scrollY * .18, 0, .16 * H);
+
+    // video clip grow
+    const gr = growEase(clamp((t - (portrait ? .592 : .06)) / (portrait ? .896 : .66)));
+    vid.style.setProperty('--ct', lerp(tile.t, 0, gr) + 'px');
+    vid.style.setProperty('--cb', lerp(tile.b, 0, gr) + 'px');
+    vid.style.setProperty('--cl', lerp(tile.l, 0, gr) + 'px');
+    vid.style.setProperty('--cr', lerp(tile.r, 0, gr) + 'px');
+    vid.style.setProperty('--cr0', 4 * (1 - gr) + 'px');
+    vid.style.setProperty('--sh', gr);
+    glow.style.opacity = clamp(1 - gr * 1.6);
+    cap.style.opacity = 1 - clamp((t - .592) / .35);
+
+    const cc = clamp(gr * 1.4);
+    if (portrait) hero.style.setProperty('--navc', `rgb(${Math.round(lerp(26, 255, cc))},${Math.round(lerp(20, 255, cc))},${Math.round(lerp(12, 255, cc))})`);
+    else hero.style.removeProperty('--navc');
+
+    // hero foreground
+    const te = eIOC(clamp((t - .96) / .528));
+    const ce = eOC(clamp((t - 1.168) / .32));
+    const ne = eOC(clamp((t - 1.232) / .368));
+    const ma = off.get(award), mp = off.get(photo);
+    fg(title, tOff.x * (1 - te), tOff.y * (1 - te), 1, s);
+    fg(award, -(ma.left + ma.w + 20) * (1 - ce), 0, 1, s);
+    fg(photo, (portrait ? (W - mp.left + 20) : -(mp.left + mp.w + 20)) * (1 - ce), 0, 1, s);
+    fg(note, 0, 12 * (1 - ne), ne, s);
+
+    fg(explore, 0, 0, 1, s);
+
+    // photo card montage
+    const mt = Math.max(0, t - 1.168);
+    const idx = Math.floor(mt / 2.08) % 3;
+    if (idx !== shotIdx) { shots[shotIdx].classList.remove('on'); shots[idx].classList.add('on'); shotIdx = idx; }
+    photo.style.setProperty('--k', t < 1.168 ? 1 : 1 + .06 * ((mt % 2.08) / 2.08));
+
+    frameId = requestAnimationFrame(frame);
+  }
+
+  const syncMotion = (initial = false) => {
+    if (motionPreference.matches) disableMotion();
+    else if (!stage.classList.contains('motion')) enableMotion(initial);
+  };
+  const boot = () => {
+    syncMotion(true);
+    motionPreference.addEventListener('change', () => syncMotion());
+  };
+  addEventListener('resize', measure);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(boot); else boot();
+})();
+</script>
+<script>
+(() => {
+  let count = 0;
+  const meter = document.querySelector('.cart-meter');
+  const value = meter.querySelector('[data-cart-count]');
+  const status = document.getElementById('cart-announcement');
+  document.querySelectorAll('.cart-add').forEach(button => {
+    let timer;
+    const originalLabel = button.getAttribute('aria-label');
+    button.disabled = false;
+    button.addEventListener('click', () => {
+      count += 1;
+      const quantity = `${count} ${count === 1 ? 'item' : 'items'}`;
+      value.textContent = count;
+      meter.setAttribute('aria-label', `Demo cart: ${quantity}`);
+      status.textContent = `${button.dataset.scent} added. Demo cart: ${quantity}.`;
+      button.textContent = 'Added';
+      button.setAttribute('aria-label', `${originalLabel} again`);
+      button.setAttribute('data-added', '');
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        button.textContent = 'Add to cart';
+        button.setAttribute('aria-label', originalLabel);
+        button.removeAttribute('data-added');
+      }, 1100);
+    });
+  });
+})();
+</script>
+</body>
+</html>
